@@ -336,7 +336,51 @@
     max-width: 340px;
   }
 }
+/* 개인정보 동의 영역 */
+.privacy-wrap {
+  margin: 20px 0;
+  font-size: 14px;
+}
 
+.privacy-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  line-height: 1.5;
+}
+
+.privacy-check input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.privacy-check em {
+  color: #d9534f;
+  font-style: normal;
+}
+
+.privacy-toggle {
+  margin-top: 8px;
+  padding: 6px 0;
+  background: none;
+  border: none;
+  color: #007bff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.privacy-content {
+  display: none;
+  margin-top: 10px;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #555;
+  background: #f8f8f8;
+  border-radius: 6px;
+}
   </style>
 </head>
 <body>
@@ -444,7 +488,31 @@
       placeholder="01012345678 또는 010-1234-5678"
       required>
   </div>
+<div class="privacy-wrap">
+  <label class="privacy-check">
+    <input type="checkbox" id="privacyCheck">
+    <span>
+      개인정보 수집 및 이용에 동의합니다 <em>(필수)</em>
+    </span>
+  </label>
 
+  <button type="button" class="privacy-toggle" onclick="togglePrivacy()">
+    개인정보처리방침 보기 ▾
+  </button>
+
+  <div id="privacy" class="privacy-content">
+    <strong>개인정보처리방침</strong>
+    <p>
+      본 상담 신청을 통해 수집된 개인정보는 상담 목적 외에는 사용되지 않습니다.
+    </p>
+    <p>
+      • 수집 항목: 이름, 연락처<br>
+      • 수집 목적: 인터넷 · TV 가입 상담<br>
+      • 보유 기간: 상담 완료 후 최대 1년<br>
+      • 동의 거부 시 상담 신청이 제한될 수 있습니다.
+    </p>
+  </div>
+</div>
   <button type="submit" class="submit" id="submitBtn">상담 신청</button>
 
   <div class="notice">고객님의 정보는 상담 목적으로만 이용됩니다.</div>
@@ -452,9 +520,6 @@
 
 <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
 
-
-
-    </section>
 
     <div class="footer">© 고객을 남기는 정직한 상담</div>
   </div>
@@ -471,16 +536,23 @@
 </script>
 <script>
   function handleSubmit(form) {
+    const privacyCheck = document.getElementById("privacyCheck");
+
+    // 개인정보 동의 체크 검증 (최종 방어)
+    if (!privacyCheck.checked) {
+      alert("개인정보 수집 및 이용에 동의해 주세요.");
+      return false;
+    }
+
     const btn = document.getElementById("submitBtn");
 
     // 버튼 즉시 비활성화 (중복 클릭 방지)
     btn.disabled = true;
     btn.innerText = "전송 중...";
 
-    // 즉시 알림 표시
+    // 알림
     alert("상담 신청이 완료되었습니다.\n빠르게 연락드리겠습니다 😊");
 
-    // 혹시 모를 재전송 방지
     setTimeout(() => {
       btn.disabled = false;
       btn.innerText = "상담 신청";
@@ -490,6 +562,28 @@
     return true;
   }
 </script>
+<script>
+  const submitBtn = document.getElementById("submitBtn");
+  const privacyCheck = document.getElementById("privacyCheck");
+
+  submitBtn.disabled = true;
+  submitBtn.style.opacity = "0.5";
+
+  privacyCheck.addEventListener("change", function () {
+    if (this.checked) {
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = "1";
+    } else {
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = "0.5";
+    }
+  });
+
+  function togglePrivacy() {
+    const content = document.getElementById("privacy");
+    content.style.display =
+      content.style.display === "block" ? "none" : "block";
+  }
+</script>
 </body>
 </html>
-
